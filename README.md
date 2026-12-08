@@ -2,6 +2,8 @@
 
 A mobile app for managing a residents' association (*persatuan penduduk taman*) — fee collection, charity funds, community programs, committee contacts, and admin tools, all in one place. Built with Expo/React Native and Firebase.
 
+**Live site:** [resione.web.app](https://resione.web.app)
+
 The app is **multi-tenant**: anyone can register a new "park" (residential community) just by typing its name at sign-up. The first person to register under a park automatically becomes that park's admin — no manual setup or backend configuration needed to onboard a new community.
 
 ---
@@ -11,7 +13,7 @@ The app is **multi-tenant**: anyone can register a new "park" (residential commu
 | Android (APK) | iPhone / iPad (web app) |
 |:---:|:---:|
 | <img src="docs/qr/android-apk.png" width="200" alt="QR code to download the Android APK"> | <img src="docs/qr/ios-web.png" width="200" alt="QR code to open the ResiOne web app"> |
-| [Download `neighbourly.apk`](https://github.com/Mierul01/resione_taman/releases/latest/download/neighbourly.apk) | [resione-taman.quizcarnival.workers.dev](https://resione-taman.quizcarnival.workers.dev) |
+| [Download `neighbourly.apk`](https://github.com/Mierul01/resione_taman/releases/latest/download/neighbourly.apk) | [resione.web.app](https://resione.web.app) |
 
 Both QR codes are permanent. The Android one always downloads the newest release's APK, and the iPhone one opens the web app, which Cloudflare rebuilds from `master` on every push. On iPhone, open the link in Safari, tap **Share → Add to Home Screen**, and ResiOne opens full screen like an installed app.
 
@@ -138,6 +140,13 @@ To ship an update:
 Keeping the asset name the same is what keeps the Android QR code valid forever: it points at `releases/latest/download/neighbourly.apk`, which GitHub always resolves to the newest release.
 
 The iPhone web app is hosted on **Cloudflare Workers** (`resione-taman.quizcarnival.workers.dev`), connected to this repo with build command `npx expo export --platform web` and output directory `dist`. Every push to `master` redeploys it at the same address, so its QR code never changes either.
+
+The same web app is also published on **Firebase Hosting** at [resione.web.app](https://resione.web.app) (site `resione` in project `taman-app-a8805`). This one is deployed by hand:
+
+```bash
+npx expo export --platform web
+firebase deploy --only hosting:resione
+```
 
 ---
 

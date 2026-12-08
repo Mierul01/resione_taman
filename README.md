@@ -19,6 +19,14 @@ Both QR codes are permanent. The Android one always downloads the newest release
 
 ---
 
+## Screenshots
+
+| Splash | Home | Fees | Manage fee items | Committee & emergency |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/splash.jpg" width="160" alt="ResiOne splash screen"> | <img src="docs/screenshots/home.jpg" width="160" alt="Home screen with fee balance and quick links"> | <img src="docs/screenshots/yuran.jpg" width="160" alt="Fee payment screen"> | <img src="docs/screenshots/urus-item-yuran.jpg" width="160" alt="Admin screen to manage fee items"> | <img src="docs/screenshots/ajk.jpg" width="160" alt="Committee and emergency contacts"> |
+
+---
+
 ## Features
 
 ### For residents

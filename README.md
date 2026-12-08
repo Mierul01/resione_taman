@@ -15,7 +15,7 @@ The app is **multi-tenant**: anyone can register a new "park" (residential commu
 | <img src="docs/qr/android-apk.png" width="200" alt="QR code to download the Android APK"> | <img src="docs/qr/ios-web.png" width="200" alt="QR code to open the ResiOne web app"> |
 | [Download `neighbourly.apk`](https://github.com/Mierul01/resione_taman/releases/latest/download/neighbourly.apk) | [resione.web.app](https://resione.web.app) |
 
-Both QR codes are permanent. The Android one always downloads the newest release's APK, and the iPhone one opens the web app, which Cloudflare rebuilds from `master` on every push. On iPhone, open the link in Safari, tap **Share → Add to Home Screen**, and ResiOne opens full screen like an installed app.
+Both QR codes are permanent. The Android one always downloads the newest release's APK, and the iPhone one opens the web app at resione.web.app, which is rebuilt from `master` on every push. On iPhone, open the link in Safari, tap **Share → Add to Home Screen**, and ResiOne opens full screen like an installed app.
 
 ---
 
@@ -141,7 +141,7 @@ Keeping the asset name the same is what keeps the Android QR code valid forever:
 
 The iPhone web app is hosted on **Cloudflare Workers** (`resione-taman.quizcarnival.workers.dev`), connected to this repo with build command `npx expo export --platform web` and output directory `dist`. Every push to `master` redeploys it at the same address, so its QR code never changes either.
 
-The same web app is also published on **Firebase Hosting** at [resione.web.app](https://resione.web.app) (site `resione` in project `taman-app-a8805`). This one is deployed by hand:
+The same web app is also published on **Firebase Hosting** at [resione.web.app](https://resione.web.app) (site `resione` in project `taman-app-a8805`), which is where the iPhone QR code points. The GitHub Action in `.github/workflows/firebase-hosting.yml` rebuilds and redeploys it on every push to `master`, using the `FIREBASE_SERVICE_ACCOUNT` repo secret. To deploy by hand instead:
 
 ```bash
 npx expo export --platform web
